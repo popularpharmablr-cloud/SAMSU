@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popular Pharma - Premium 3D v1.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600;900&family=Fira+Code:wght@400;500&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #010409;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .speed-bg {
+            background: linear-gradient(90deg, #064e3b, #10b981, #34d399, #064e3b);
+            background-size: 300% auto;
+            animation: moveGradient 4s linear infinite;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        #hero-container {
+            width: 100%;
+            height: 340px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #064e3b 0%, #010409 70%);
+        }
+
+        #hero-3d {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+        }
+
+        .premium-card {
+            background: #ffffff;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 30px 60px -12px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Enhanced Terminal Styles */
+        .terminal-window {
+            font-family: 'Fira Code', monospace;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .terminal-header {
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 8px 12px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 7px;
+            height: 14px;
+            background: #10b981;
+            animation: blink 0.8s step-end infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+        }
+
+        .glass-tag {
+            background: rgba(16, 185, 129, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmerEffect 3s infinite;
+        }
+        @keyframes shimmerEffect {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="max-w-md w-full premium-card rounded-[4rem] overflow-hidden transition-all duration-700 hover:scale-[1.01]">
+        
+        <!-- 3D & Anime Visual Section -->
+        <div id="hero-container">
+            <div id="hero-3d"></div>
+            <div class="absolute inset-0 pointer-events-none flex flex-col justify-end p-12 z-10 bg-gradient-to-t from-[#010409] via-transparent to-transparent">
+                <div class="inline-block px-3 py-1 mb-3 self-start rounded-full glass-tag">
+                    <span class="text-emerald-400 font-bold text-[9px] tracking-[0.2em] uppercase">Neural Pharma System v1.0</span>
+                </div>
+                <h1 style="font-family: 'Orbitron', sans-serif;" class="text-3xl text-white font-900 tracking-tighter leading-none mb-1">POPULAR</h1>
+                <h2 style="font-family: 'Orbitron', sans-serif;" class="text-4xl text-emerald-400 font-900 tracking-tighter leading-none glow-text">PHARMA</h2>
+            </div>
+        </div>
+
+        <!-- AI Terminal Generator Simulation -->
+        <div class="px-6 -mt-10 relative z-20">
+            <div class="terminal-window rounded-2xl overflow-hidden border-t-2 border-emerald-500">
+                <div class="terminal-header flex items-center justify-between">
+                    <div class="flex gap-1.5">
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></div>
+                    </div>
+                    <span class="text-[9px] text-slate-500 font-mono tracking-widest">DIAGNOSTIC_CORE</span>
+                </div>
+                <div id="terminal-content" class="p-4 text-[10px] leading-relaxed font-mono min-h-[80px]">
+                    <div class="text-emerald-500/50 mb-1">>> INITIALIZING_SECURE_VAULT...</div>
+                    <div class="text-white flex items-center">
+                        <span class="text-emerald-400 mr-2">></span>
+                        <span id="typing-line"></span><span class="cursor"></span>
+                    </div>
+                    <div id="terminal-history" class="text-slate-600 mt-1 opacity-50"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 space-y-6">
+            <!-- Express Banner -->
+            <div class="speed-bg py-4 px-4 rounded-3xl text-center shadow-lg shimmer transform transition-transform hover:translate-y-[-2px]">
+                <div class="flex items-center justify-center gap-3 text-white font-black italic uppercase tracking-tighter">
+                    <i class="fa-solid fa-bolt-lightning text-xl"></i>
+                    <span class="text-lg">INSTANT DOOR DELIVERY</span>
+                </div>
+            </div>
+
+            <!-- Shop Coordinates -->
+            <div class="space-y-4">
+                <div class="group flex items-start gap-4 p-5 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:border-emerald-200 transition-all">
+                    <div class="text-emerald-600 bg-white p-4 rounded-2xl shadow-sm border border-emerald-50 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-map-location-dot text-xl"></i>
+                    </div>
+                    <div class="text-[11px] font-bold text-slate-600 leading-relaxed uppercase tracking-wide">
+                        Pai Layout, Old Madras Road,<br>
+                        1st Main Road, 9th Cross,<br>
+                        Benniganahalli, Bengaluru-560016
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-900 p-5 rounded-[2rem] text-white text-center border border-slate-800">
+                        <span class="block text-[8px] font-bold uppercase text-emerald-400 mb-1 tracking-widest">Open Until</span>
+                        <span class="text-sm font-black italic">9:30 PM DAILY</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-[2rem] text-red-600 text-center border-2 border-red-50">
+                        <span class="block text-[8px] font-bold uppercase text-red-400 mb-1 tracking-widest">Friday Prayer</span>
+                        <span class="text-sm font-black italic">1:00 - 2:00 PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- High-Impact Contact Area -->
+            <div class="grid grid-cols-1 gap-4">
+                <a href="tel:08041523179" class="group relative flex items-center justify-between w-full p-6 bg-slate-900 text-white rounded-[2.5rem] overflow-hidden transition-all hover:bg-black active:scale-95 shadow-xl">
+                    <div class="flex items-center gap-5 z-10">
+                        <div class="bg-emerald-500 p-4 rounded-2xl group-hover:rotate-[360deg] transition-transform duration-500 shadow-lg shadow-emerald-500/20">
+                            <i class="fa-solid fa-phone-volume text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[9px] uppercase font-bold text-emerald-400 tracking-[0.2em] mb-0.5">Emergency Line</span>
+                            <span class="text-xl font-black tracking-tight">080-41523179</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-emerald-500 opacity-30 group-hover:opacity-100 group-hover:translate-x-2 transition-all z-10"></i>
+                </a>
+
+                <a href="https://wa.me/919886466319" target="_blank" class="group relative flex items-center justify-between w-full p-6 bg-[#075E54] text-white rounded-[2.5rem] overflow-hidden transition-all hover:bg-[#128C7E] active:scale-95 shadow-xl">
+                    <div class="flex items-center gap-5 z-10">
+                        <div class="bg-white/20 p-4 rounded-2xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-whatsapp text-2xl"></i></div>
+                        <div>
+                            <span class="block text-[9px] uppercase font-bold text-emerald-200 tracking-[0.2em] mb-0.5">Quick WhatsApp</span>
+                            <span class="text-xl font-black tracking-tight">9886466319</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-paper-plane text-white/50 group-hover:text-white group-hover:translate-x-1 transition-all z-10"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="bg-[#010409] py-5 text-center">
+            <p class="text-[10px] font-bold text-emerald-500/40 uppercase tracking-[0.5em]">Science • Service • Speed</p>
+        </div>
+    </div>
+
+    <script>
+        let scene, camera, renderer, crossGroup, capsuleGroup, particleSystem;
+
+        // Terminal logic
+        const scripts = [
+            "FETCHING: BENGALURU_LOGISTICS_HUB",
+            "STATUS: INVENTORY_LIVE_SYNC_OK",
+            "CALCULATING: ETA_BENNIGANAHALLI_5MIN",
+            "SECURE_PAYMENT_GATEWAY: ACTIVE",
+            "SYSTEM_READY: ORDER_DISPATCH_NOW"
+        ];
+        let lineIdx = 0, charIdx = 0;
+        const typingEl = document.getElementById('typing-line');
+        const historyEl = document.getElementById('terminal-history');
+
+        function runTerminal() {
+            if (charIdx < scripts[lineIdx].length) {
+                typingEl.textContent += scripts[lineIdx][charIdx];
+                charIdx++;
+                setTimeout(runTerminal, 30);
+            } else {
+                setTimeout(() => {
+                    historyEl.textContent = scripts[lineIdx];
+                    typingEl.textContent = "";
+                    charIdx = 0;
+                    lineIdx = (lineIdx + 1) % scripts.length;
+                    runTerminal();
+                }, 2000);
+            }
+        }
+
+        function init3D() {
+            const container = document.getElementById('hero-3d');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 10;
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Medical Cross (High Quality)
+            crossGroup = new THREE.Group();
+            const crossMat = new THREE.MeshStandardMaterial({ 
+                color: 0x10b981, 
+                emissive: 0x10b981,
+                emissiveIntensity: 0.5,
+                metalness: 1,
+                roughness: 0.1
+            });
+            const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.8, 2.5, 0.8), crossMat);
+            const hBar = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.8, 0.8), crossMat);
+            crossGroup.add(vBar, hBar);
+            scene.add(crossGroup);
+
+            // Capsule
+            capsuleGroup = new THREE.Group();
+            const emeraldMat = new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.8, roughness: 0.2 });
+            const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.8, roughness: 0.2 });
+            
+            const capsuleTop = new THREE.Mesh(new THREE.SphereGeometry(0.4, 32, 32, 0, Math.PI*2, 0, Math.PI/2), emeraldMat);
+            const capsuleMid = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.8, 32), whiteMat);
+            const capsuleBottom = new THREE.Mesh(new THREE.SphereGeometry(0.4, 32, 32, 0, Math.PI*2, Math.PI/2, Math.PI/2), whiteMat);
+            
+            capsuleTop.position.y = 0.4;
+            capsuleBottom.position.y = -0.4;
+            capsuleGroup.add(capsuleTop, capsuleMid, capsuleBottom);
+            scene.add(capsuleGroup);
+
+            // Floating Background Particles
+            const pCount = 200;
+            const pGeom = new THREE.BufferGeometry();
+            const pPos = new Float32Array(pCount * 3);
+            for(let i=0; i<pCount*3; i++) pPos[i] = (Math.random()-0.5) * 20;
+            pGeom.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+            const pMat = new THREE.PointsMaterial({ color: 0x10b981, size: 0.04, transparent: true, opacity: 0.5 });
+            particleSystem = new THREE.Points(pGeom, pMat);
+            scene.add(particleSystem);
+
+            // Lights
+            scene.add(new THREE.AmbientLight(0xffffff, 1));
+            const pointLight = new THREE.PointLight(0x10b981, 2, 50);
+            pointLight.position.set(5, 5, 5);
+            scene.add(pointLight);
+
+            animate();
+            runTerminal();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = Date.now() * 0.001;
+            
+            if (crossGroup) {
+                crossGroup.rotation.y += 0.015;
+                crossGroup.rotation.x = Math.sin(time * 0.5) * 0.2;
+                crossGroup.position.y = Math.sin(time) * 0.3;
+            }
+
+            if (capsuleGroup) {
+                capsuleGroup.rotation.x += 0.02;
+                capsuleGroup.rotation.z += 0.03;
+                capsuleGroup.position.x = Math.cos(time * 1.5) * 4.5;
+                capsuleGroup.position.z = Math.sin(time * 1.5) * 3;
+                capsuleGroup.position.y = Math.sin(time * 2) * 2;
+            }
+
+            if (particleSystem) {
+                particleSystem.rotation.y += 0.001;
+                particleSystem.rotation.x += 0.0005;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('hero-3d');
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        window.onload = init3D;
+    </script>
+</body>
+</html>
